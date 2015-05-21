@@ -10,6 +10,10 @@ Test scenarios should help developer to properly adjust their solution.
 ## Minimize dependencies
 If developer's task is to write DAO layer then probably there is no need to create project with REST layer.
 
+## Tag properly
+Tags are very handy tool to narrow down the search results. If your task is about Bower, then you could tag it with `Bower`, `JavaScript`. But if your task is about AngularJS you should not tag it with `Bower` even you use bower in your project's configuration.
+In other words, tags should be related to main skill that is tested by the task.
+
 ## Use fixed versions in bower.json  and package.json
 By default bower and package add dependencies like this:
 ```
