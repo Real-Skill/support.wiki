@@ -1,0 +1,115 @@
+# Bower
+Create your own **bower.json** file that contains all of the front-end dependencies for your task.
+
+##Good practices:
+
+* add the `name` of your application/package and make sure that is meaningful
+* add a `version` number for your application/package 
+* use `private` property with `true` value to set the package remain private
+* use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
+
+
+##Example bower.json 
+
+```
+{
+  "name": "angularjs-scaffolding",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "angular": "1.3.15",
+    "bootstrap": "3.1.1"
+  },
+  "devDependencies": {
+    "angular-mocks": "1.3.15"
+  }
+}
+```
+
+Once you have created your `bower.json` file you can install locally all of the dependencies:
+
+```
+bower install
+```
+
+# NPM
+
+Create your own **package.json** to manage the dependencies for your task.
+
+##Good practices:
+
+* add the `name` of your application/package and make sure that is meaningful
+* add a `version` number for your application/package 
+* use `private` property with `true` value to set the package remain private
+* use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
+
+##Example package.json 
+
+```
+{
+  "name": "angularjs-scaffolding",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {
+    "grunt": "0.4.5",
+    "grunt-cli": "0.1.13",
+    "grunt-contrib-connect": "0.7.1",
+    "grunt-contrib-jshint": "0.11.3",
+    "grunt-contrib-watch": "0.6.1",
+    "grunt-karma": "0.10.1",
+    "grunt-protractor-runner": "1.1.4",
+    "grunt-protractor-webdriver": "0.1.9",
+    "protractor": "2.1.0",
+    "jasmine": "2.3.2",
+    "jasmine-reporters": "2.0.7",
+    "jasmine-spec-reporter": "2.4.0",
+    "karma": "0.12.16",
+    "karma-coverage": "0.3.1",
+    "karma-jasmine": "0.1.5",
+    "karma-junit-reporter": "0.2.2",
+    "karma-phantomjs-launcher": "0.1.4",
+    "karma-spec-reporter": "0.0.13",
+    "load-grunt-tasks": "0.4.0"
+  },
+  "scripts": {
+    "pretest": "webdriver-manager update --standalone",
+    "test": "grunt verify --force"
+  }
+}
+```
+
+Once you have created your `package.json` file you can install locally all of the dependencies:
+
+```
+npm install
+```
+ 
+##Required configuration
+You are required to specify `test` property inside scripts object in your `package.json` file responsible for running all tests for your task. Furthermore, make sure that the tests puts their reports results into `target/report-name.xml` file. 
+
+```
+npm test
+```
+
+# JSHint
+**.jshintignore**  
+**.jshintrc**  
+Report: `target/jshint.xml`  
+
+# GruntJS
+
+`grunt serve`  
+`grunt jshint:default`  
+`grunt test:dev`  
+`grunt test:e2e`  
+
+# Karma
+**karma.conf.js**   
+Report: `target/test-results.xml`
+
+# Jasmine
+
+# Protractor
+**protractor.conf.js**     
+Report: `target/protractor-results.xml`
