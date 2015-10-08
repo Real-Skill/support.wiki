@@ -7,7 +7,7 @@ Create your own **bower.json** file that contains all of the front-end dependenc
 * add a `version` number for your application/package 
 * use `private` property with `true` value to set the package remain private
 * use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
-
+* don't put any information about source of the repository - if you keep your answers there it will be harder to find them
 
 ##Example bower.json 
 
@@ -42,6 +42,7 @@ Create your own **package.json** to manage the dependencies for your task.
 * add a `version` number for your application/package 
 * use `private` property with `true` value to set the package remain private
 * use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
+* don't put any information about source of the repository - if you keep answers there it will be harder to find them
 
 ##Example package.json 
 
@@ -86,16 +87,46 @@ npm install
 ```
  
 ##Required configuration
-You are required to specify `test` property inside scripts object in your `package.json` file responsible for running all tests for your task. Furthermore, make sure that the tests puts their reports results into `target/report-name.xml` file. 
+You are required to specify `test` property inside scripts object in your `package.json` file which is responsible for running all tests for your task. Furthermore, make sure that the tests put their results into `target/report-name.xml` file.
 
 ```
 npm test
 ```
 
+More information about specific test configuration:
+* [Unit tests]()
+* [E2E tests]()
+
 # JSHint
-**.jshintignore**  
-**.jshintrc**  
-Report: `target/jshint.xml`  
+JSHint is a static code analysis tool used in software development for checking if JavaScript source code complies with coding rules. It was designed to be very configurable.
+
+Adding to your task `.jshintrc` file you can specify which JSHint options turn on or off. To skip files from JSHint just list them in `.jshintignore` file.
+
+##Example .jshintrc
+
+```
+{
+  "bitwise": true,
+  "browser": true,
+  "camelcase": true,
+  "globals": {
+    "angular": true
+  }
+}
+```
+
+##Example .jshintignore
+
+```
+app/bower_components/**
+node_modules/**
+target/**
+```
+
+
+
+##Required configuration
+Make sure that the results of validation are put into `target/jshint.xml` file.
 
 # GruntJS
 
