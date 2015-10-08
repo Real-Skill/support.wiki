@@ -1,5 +1,11 @@
+#List of content:
+* [Bower]()
+* [NPM]()
+* [JSHint]()
+* [GruntJS]()
+
 # Bower
-Create your own **bower.json** file that contains all of the front-end dependencies for your task.
+Create your own **bower.json** file that contains all of the front-end dependencies for your project.
 
 ##Good practices:
 
@@ -34,7 +40,7 @@ bower install
 
 # NPM
 
-Create your own **package.json** to manage the dependencies for your task.
+Create your own **package.json** to manage the dependencies for your project.
 
 ##Good practices:
 
@@ -87,7 +93,7 @@ npm install
 ```
  
 ##Required configuration
-You are required to specify `test` property inside scripts object in your `package.json` file which is responsible for running all tests for your task. Furthermore, make sure that the tests put their results into `target/report-name.xml` file.
+You are required to specify `test` property inside scripts object in your `package.json` file which is responsible for running all tests for your project. Furthermore, make sure that the tests put their results into `target/report-name.xml` file.
 
 ```
 npm test
@@ -100,7 +106,7 @@ More information about specific test configuration:
 # JSHint
 JSHint is a static code analysis tool used in software development for checking if JavaScript source code complies with coding rules. It was designed to be very configurable.
 
-Adding to your task `.jshintrc` file you can specify which JSHint options turn on or off. To skip files from JSHint just list them in `.jshintignore` file.
+Adding to your project `.jshintrc` file you can specify which JSHint options turn on or off. To skip files from JSHint just list them in `.jshintignore` file.
 
 ##Example .jshintrc
 
@@ -123,17 +129,36 @@ node_modules/**
 target/**
 ```
 
-
-
 ##Required configuration
-Make sure that the results of validation are put into `target/jshint.xml` file.
+Make sure that the results of validation are put into `target/jshint.xml` file. Example configuration: [grunt jshint:default]()  
 
 # GruntJS
 
-`grunt serve`  
-`grunt jshint:default`  
-`grunt test:dev`  
-`grunt test:e2e`  
+Grunt is the JavaScript task runner. It is highly recommended to use it to run, verify and test locally RealSkill projects.
+
+##Example Gruntfile.js
+
+```
+grunt serve
+```  
+
+
+To run verify jshint:
+```
+grunt jshint:default
+```  
+
+
+To unit tests in development mode:
+```
+grunt test:dev
+```  
+
+To run e2e tests in development mode:
+
+```
+grunt test:e2e
+```  
 
 # Karma
 **karma.conf.js**   
