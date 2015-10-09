@@ -1,8 +1,15 @@
-#List of content:
-* [Bower]()
-* [NPM]()
-* [JSHint]()
-* [GruntJS]()
+* [Bower](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#bower)
+  * [Good practices](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#good-practices-1)
+  * [Example bower.json](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#example-bowerjson)
+* [NPM](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#npm)
+  * [Good practices](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#good-practices)
+  * [Example package.json](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#example-packagejson)
+  * [Required configuration](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#required-configuration)
+* [JSHint](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#jshint)
+  * [Example .jshintrc](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#example-jshintrc)
+  * [Example .jshintignore](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#example-jshintignore)
+  * [Required configuration](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#required-configuration-1)
+* [GruntJS](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#gruntjs)
 
 # Bower
 Create your own **bower.json** file that contains all of the front-end dependencies for your project.
@@ -51,10 +58,9 @@ Create your own **package.json** to manage the dependencies for your project.
 * don't put any information about source of the repository - if you keep answers there it will be harder to find them
 
 ##Example package.json 
-
 ```
 {
-  "name": "angularjs-scaffolding",
+  "name": "angularjs-e2e-scaffolding",
   "version": "0.0.0",
   "private": true,
   "dependencies": {},
@@ -62,28 +68,22 @@ Create your own **package.json** to manage the dependencies for your project.
     "grunt": "0.4.5",
     "grunt-cli": "0.1.13",
     "grunt-contrib-connect": "0.7.1",
-    "grunt-contrib-jshint": "0.11.3",
+    "grunt-contrib-jshint": "0.11.2",
     "grunt-contrib-watch": "0.6.1",
-    "grunt-karma": "0.10.1",
     "grunt-protractor-runner": "1.1.4",
     "grunt-protractor-webdriver": "0.1.9",
     "protractor": "2.1.0",
     "jasmine": "2.3.2",
     "jasmine-reporters": "2.0.7",
     "jasmine-spec-reporter": "2.4.0",
-    "karma": "0.12.16",
-    "karma-coverage": "0.3.1",
-    "karma-jasmine": "0.1.5",
-    "karma-junit-reporter": "0.2.2",
-    "karma-phantomjs-launcher": "0.1.4",
-    "karma-spec-reporter": "0.0.13",
     "load-grunt-tasks": "0.4.0"
   },
   "scripts": {
-    "pretest": "webdriver-manager update --standalone",
+    "postinstall": "webdriver-manager update --standalone",
     "test": "grunt verify --force"
   }
 }
+
 ```
 
 Once you have created your `package.json` file you can install locally all of the dependencies:
@@ -93,7 +93,7 @@ npm install
 ```
  
 ##Required configuration
-You are required to specify `test` property inside scripts object in your `package.json` file which is responsible for running all tests for your project. Furthermore, make sure that the tests put their results into `target/report-name.xml` file.
+You are required to specify `test` property inside scripts object in your `package.json` file responsible for running all tests for your project. Furthermore, make sure that the tests reports are placed into `target/report-name.xml` file.
 
 ```
 npm test
@@ -136,23 +136,110 @@ Make sure that the results of validation are put into `target/jshint.xml` file. 
 
 Grunt is the JavaScript task runner. It is highly recommended to use it to run, verify and test locally RealSkill projects.
 
-##Example Gruntfile.js
+## Recommended basic Gruntfile.js tasks
+
+### grunt serve
+
+#### Plugins 
+* [grunt-contrib-watch](https://github.com/gruntjs/grunt-contrib-watch) - to run predefined tasks whenever watched file patterns are added, changed or deleted
+* [grunt-contrib-connect](https://github.com/gruntjs/grunt-contrib-connect) - to start a connect web server
+
+Enable plugins inside your Gruntfile by adding:
+```
+grunt.loadNpmTasks('grunt-contrib-watch');
+grunt.loadNpmTasks('grunt-contrib-connect');
+
+```
+
+Poniżej jest pokazana podstawowa konfiguracja serwera 
+
+```
+watch: {
+    livereload: {
+        options: {
+            livereload: '<%= connect.options.livereload %>'
+        },
+        files: ['app/**/*.html', 'app/**/*.js']
+    }
+},
+ connect: {
+    options: {
+        port: 9000,
+                livereload: 35729,
+                hostname: '127.0.0.1'
+    },
+    livereload: {
+        options: {
+            open: true,
+                    middleware: function (connect)
+            {
+                return [connect().use('/bower_components',
+                        connect.static('./bower_components')),
+                        connect.static(config.app)
+                ];
+            }
+        }
+    }
+}
+```
+'
+```
+grunt.registerTask('serve', ['connect:livereload', 'watch']);
+```
+
+To start application in live reload mode:
 
 ```
 grunt serve
 ```  
 
+### grunt jshint
+
+#### Plugins
+* [grunt-contrib-jshint](https://github.com/gruntjs/grunt-contrib-jshint) - to validate files with JSHint
+
+
+```
+jshint: {
+    default: {
+        options: {
+            jshintrc: true
+        },
+        files: {
+            src: ['app/**/*.js', 'test/**/*.js', '!app/bower_components/**/*.js']
+        }
+    },
+    verify: {
+        options: {
+            jshintrc: true,
+            reporter: 'checkstyle',
+            reporterOutput: 'target/jshint.xml'
+        },
+        files: {src: ['app/**/*.js', 'test/**/*.js', '!app/bower_components/**/*.js']}
+    }
+}
+
+```
 
 To run verify jshint:
+
 ```
 grunt jshint:default
 ```  
 
+```
+grunt jshint:verify
+```  
+
+### grunt test:dev
 
 To unit tests in development mode:
+
 ```
 grunt test:dev
 ```  
+
+### grunt test:e2e
 
 To run e2e tests in development mode:
 
