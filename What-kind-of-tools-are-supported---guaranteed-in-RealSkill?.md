@@ -13,6 +13,9 @@
   * [Recommended basic Gruntfile.js tasks](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#recommended-basic-gruntfilejs-tasks)
       * [grunt serve](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#grunt-serve)
       * [grunt jshint](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#grunt-jshint)
+      * [grunt test:dev](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#grunt-testdev)
+      * [grunt test:e2e](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#grunt-teste2e)
+      * [grunt verify --force](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#grunt-teste2e)
 
 # Bower
 Create your own **bower.json** file that contains all of the front-end dependencies for your project.
@@ -158,10 +161,9 @@ Enable `grunt-contrib-watch` and `grunt-contrib-connect` and plugins inside your
 ```
 grunt.loadNpmTasks('grunt-contrib-watch');
 grunt.loadNpmTasks('grunt-contrib-connect');
-
 ```
 
-#### Exemplary 'watch' and 'connect' task
+#### Exemplary `watch` and `connect` tasks
 
 ```
 watch: {
@@ -193,7 +195,7 @@ watch: {
 }
 ```
 
-Register `serve` as an "alias task" for `connect:livereload` and `watch` 
+Register `serve` as an alias task for `connect:livereload` and `watch` 
 
 ```
 grunt.registerTask('serve', ['connect:livereload', 'watch']);
@@ -216,7 +218,7 @@ Enable `grunt-contrib-jshint` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-contrib-jshint');
 ```
 
-#### Exemplary 'jshint' task
+#### Exemplary `jshint` task
 ```
 jshint: {
     default: {
@@ -224,8 +226,9 @@ jshint: {
             jshintrc: true
         },
         files: {
-            src: ['app/**/*.js', 'test/**/*.js', '!app/bower_components/**/*.js']
-        }
+            src: ['app/**/*.js', 
+                  'test/**/*.js',  
+                  '!app/bower_components/**/*.js']}
     },
     verify: {
         options: {
@@ -233,10 +236,11 @@ jshint: {
             reporter: 'checkstyle',
             reporterOutput: 'target/jshint.xml'
         },
-        files: {src: ['app/**/*.js', 'test/**/*.js', '!app/bower_components/**/*.js']}
+        files: {src: ['app/**/*.js', 
+                      'test/**/*.js', 
+                      '!app/bower_components/**/*.js']}
     }
 }
-
 ```
 
 To run verify jshint:
@@ -263,7 +267,7 @@ Enable `grunt-karma` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-karma');
 ```
 
-#### Exemplary 'karma' task
+#### Exemplary `karma` task
 
 ```
 karma: {
@@ -282,7 +286,7 @@ karma: {
 * `karma:dev` keep the karma server up after a test run
 * `karma:unit` run tests and then exit with an exit code of 0 or 1 depending on whether all tests passed or any tests failed.
 
-Register `test:dev` as an "alias task" for `karma:dev` 
+Register `test:dev` as an alias task for `karma:dev` 
 
 ```
 grunt.registerTask('test:dev', ['karma:dev']);
@@ -306,16 +310,79 @@ Enable `grunt-protractor-webdriver` plugin inside your Gruntfile by adding:
 
 ```
 grunt.loadNpmTasks('grunt-protractor-webdriver');
-
 ```
 
-#### Exemplary 'karma' task
+#### Exemplary `connect:test`, `protractor-webdriver` and `protractor` tasks
+
+```
+connect: {
+    test: {
+        options: {
+            base: ['app'],
+            port: 9001
+        }
+    }
+},
+protractor_webdriver: {
+    driver: {
+        options: {
+            path: 'node_modules/.bin/',
+            command: 'webdriver-manager start',
+            keepAlive: true
+        }
+    }
+},
+protractor: {
+    options: {
+        configFile: 'test/protractor.conf.js',
+        keepAlive: false,
+        noColor: false
+    },
+    chrome: {
+        options: {
+            args: {
+                browser: 'chrome'
+            }
+        }
+    },
+    firefox: {
+        options: {
+            args: {
+                browser: 'firefox'
+            }
+        }
+    },
+    phantomjs: {
+        options: {
+            args: {
+                browser: 'phantomjs'
+            }
+        }
+    }
+}
+```
+
+Register `test:e2e` as an alias task for `connect:test`, `protractor_webdriver` and `protractor:chrome` 
+
+```
+grunt.registerTask('test:e2e', ['connect:test', 'protractor_webdriver', 'protractor:chrome']);
+```
+
 To run e2e tests in development mode:
 
 ```
 grunt test:e2e
 ```  
-grunt.registerTask('test:e2e', ['connect:test', 'protractor_webdriver', 'protractor:chrome']);
+
+### grunt verify --force
+
+```
+ grunt.registerTask('verify', ['jshint:verify', 
+                               'karma:unit',
+                               'connect:test',
+                               'protractor_webdriver', 
+                               'protractor:chrome']);
+```
 
 # Karma
 **karma.conf.js**   
