@@ -10,6 +10,9 @@
   * [Example .jshintignore](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#example-jshintignore)
   * [Required configuration](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#required-configuration-1)
 * [GruntJS](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F#gruntjs)
+  * [Recommended basic Gruntfile.js tasks](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#recommended-basic-gruntfilejs-tasks)
+      * [grunt serve](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#grunt-serve)
+      * [grunt jshint](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#grunt-jshint)
 
 # Bower
 Create your own **bower.json** file that contains all of the front-end dependencies for your project.
@@ -60,7 +63,7 @@ Create your own **package.json** to manage the dependencies for your project.
 ##Example package.json 
 ```
 {
-  "name": "angularjs-e2e-scaffolding",
+  "name": "angularjs-scaffolding",
   "version": "0.0.0",
   "private": true,
   "dependencies": {},
@@ -68,14 +71,21 @@ Create your own **package.json** to manage the dependencies for your project.
     "grunt": "0.4.5",
     "grunt-cli": "0.1.13",
     "grunt-contrib-connect": "0.7.1",
-    "grunt-contrib-jshint": "0.11.2",
+    "grunt-contrib-jshint": "0.11.3",
     "grunt-contrib-watch": "0.6.1",
+    "grunt-karma": "0.10.1",
     "grunt-protractor-runner": "1.1.4",
     "grunt-protractor-webdriver": "0.1.9",
     "protractor": "2.1.0",
     "jasmine": "2.3.2",
     "jasmine-reporters": "2.0.7",
     "jasmine-spec-reporter": "2.4.0",
+    "karma": "0.12.16",
+    "karma-coverage": "0.3.1",
+    "karma-jasmine": "0.1.5",
+    "karma-junit-reporter": "0.2.2",
+    "karma-phantomjs-launcher": "0.1.4",
+    "karma-spec-reporter": "0.0.13",
     "load-grunt-tasks": "0.4.0"
   },
   "scripts": {
@@ -130,7 +140,7 @@ target/**
 ```
 
 ##Required configuration
-Make sure that the results of validation are put into `target/jshint.xml` file. Example configuration: [grunt jshint:default]()  
+Make sure that the results of validation are put into `target/jshint.xml` file. Example configuration: [grunt jshint](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#grunt-jshint)  
 
 # GruntJS
 
@@ -140,18 +150,18 @@ Grunt is the JavaScript task runner. It is highly recommended to use it to run, 
 
 ### grunt serve
 
-#### Plugins 
+#### Plugins
 * [grunt-contrib-watch](https://github.com/gruntjs/grunt-contrib-watch) - to run predefined tasks whenever watched file patterns are added, changed or deleted
 * [grunt-contrib-connect](https://github.com/gruntjs/grunt-contrib-connect) - to start a connect web server
 
-Enable plugins inside your Gruntfile by adding:
+Enable `grunt-contrib-watch` and `grunt-contrib-connect` and plugins inside your Gruntfile by adding:
 ```
 grunt.loadNpmTasks('grunt-contrib-watch');
 grunt.loadNpmTasks('grunt-contrib-connect');
 
 ```
 
-Poniżej jest pokazana podstawowa konfiguracja serwera 
+#### Exemplary 'watch' and 'connect' task
 
 ```
 watch: {
@@ -182,7 +192,9 @@ watch: {
     }
 }
 ```
-'
+
+Register `serve` as an "alias task" for `connect:livereload` and `watch` 
+
 ```
 grunt.registerTask('serve', ['connect:livereload', 'watch']);
 ```
@@ -198,7 +210,13 @@ grunt serve
 #### Plugins
 * [grunt-contrib-jshint](https://github.com/gruntjs/grunt-contrib-jshint) - to validate files with JSHint
 
+Enable `grunt-contrib-jshint` plugin inside your Gruntfile by adding:
 
+```
+grunt.loadNpmTasks('grunt-contrib-jshint');
+```
+
+#### Exemplary 'jshint' task
 ```
 jshint: {
     default: {
@@ -227,25 +245,77 @@ To run verify jshint:
 grunt jshint:default
 ```  
 
+To verify jshint and create **.xml report**:
+
 ```
 grunt jshint:verify
 ```  
 
 ### grunt test:dev
 
-To unit tests in development mode:
+#### Plugins
+
+* [grunt-karma](https://github.com/karma-runner/grunt-karma) - Grunt plugin for Karma
+
+Enable `grunt-karma` plugin inside your Gruntfile by adding:
+
+```
+grunt.loadNpmTasks('grunt-karma');
+```
+
+#### Exemplary 'karma' task
+
+```
+karma: {
+    options: {
+        configFile: 'test/karma.conf.js'
+    },
+    unit: {
+        singleRun: true
+    },
+    dev: {
+        singleRun: false
+    }
+}
+```
+
+* `karma:dev` keep the karma server up after a test run
+* `karma:unit` run tests and then exit with an exit code of 0 or 1 depending on whether all tests passed or any tests failed.
+
+Register `test:dev` as an "alias task" for `karma:dev` 
+
+```
+grunt.registerTask('test:dev', ['karma:dev']);
+```
+
+To run unit tests in development mode:
 
 ```
 grunt test:dev
 ```  
 
-### grunt test:e2e
 
+### grunt test:e2e
+#### Plugins
+
+* [protractor](https://github.com/angular/protractor) - runs tests against your application running in a real browser, interacting with it as a user would
+* [grunt-protractor-runner](https://github.com/teerapap/grunt-protractor-runner) - for running Protractor runner
+* [grunt-protractor-webdriver]() - for starting Protractor's bundled Selenium WebDriver
+
+Enable `grunt-protractor-webdriver` plugin inside your Gruntfile by adding:
+
+```
+grunt.loadNpmTasks('grunt-protractor-webdriver');
+
+```
+
+#### Exemplary 'karma' task
 To run e2e tests in development mode:
 
 ```
 grunt test:e2e
 ```  
+grunt.registerTask('test:e2e', ['connect:test', 'protractor_webdriver', 'protractor:chrome']);
 
 # Karma
 **karma.conf.js**   
