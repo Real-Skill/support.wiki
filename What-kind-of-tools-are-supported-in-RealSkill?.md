@@ -1,7 +1,7 @@
 # Bower
 Create your own **bower.json** file that contains all of the front-end dependencies for your project.
 
-##Good practices:
+## Good practices:
 
 * add the `name` of your application/package and make sure that is meaningful
 * add a `version` number for your application/package 
@@ -9,7 +9,7 @@ Create your own **bower.json** file that contains all of the front-end dependenc
 * use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
 * don't put any information about source of the repository - if you keep your answers there it will be harder to find them
 
-##Example bower.json 
+## bower.json 
 
 ```
 {
@@ -36,7 +36,7 @@ bower install
 
 Create your own **package.json** to manage the dependencies for your project.
 
-##Good practices:
+## Good practices:
 
 * add the `name` of your application/package and make sure that is meaningful
 * add a `version` number for your application/package 
@@ -44,7 +44,7 @@ Create your own **package.json** to manage the dependencies for your project.
 * use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
 * don't put any information about source of the repository - if you keep answers there it will be harder to find them
 
-##Example package.json 
+## package.json 
 ```
 {
   "name": "angularjs-scaffolding",
@@ -86,7 +86,7 @@ Once you have created your `package.json` file you can install locally all of th
 npm install
 ```
  
-##Required configuration
+## Required configuration
 You are required to specify `test` property inside scripts object in your `package.json` file responsible for running all tests for your project. Furthermore, make sure that the tests reports are placed into `target/report-name.xml` file.
 
 ```
@@ -102,7 +102,7 @@ JSHint is a static code analysis tool used in software development for checking 
 
 Adding to your project `.jshintrc` file you can specify which JSHint options turn on or off. To skip files from JSHint just list them in `.jshintignore` file.
 
-##Example .jshintrc
+## .jshintrc
 
 ```
 {
@@ -115,7 +115,7 @@ Adding to your project `.jshintrc` file you can specify which JSHint options tur
 }
 ```
 
-##Example .jshintignore
+## .jshintignore
 
 ```
 app/bower_components/**
@@ -123,7 +123,7 @@ node_modules/**
 target/**
 ```
 
-##Required configuration
+## Required configuration
 Make sure that the results of validation are put into `target/jshint.xml` file. Example configuration: [grunt jshint](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#grunt-jshint)  
 
 # GruntJS
@@ -144,7 +144,7 @@ grunt.loadNpmTasks('grunt-contrib-watch');
 grunt.loadNpmTasks('grunt-contrib-connect');
 ```
 
-#### Exemplary `watch` and `connect` tasks
+#### `watch` task
 
 ```
 watch: {
@@ -154,13 +154,15 @@ watch: {
         },
         files: ['app/**/*.html', 'app/**/*.js']
     }
-},
+}
+
+#### `connect` task
  connect: {
     options: {
         port: 9000,
                 livereload: 35729,
                 hostname: '127.0.0.1'
-    },
+    }
     livereload: {
         options: {
             open: true,
@@ -168,13 +170,14 @@ watch: {
             {
                 return [connect().use('/bower_components',
                         connect.static('./bower_components')),
-                        connect.static(config.app)
-                ];
+                        connect.static(config.app)];
             }
         }
     }
 }
 ```
+
+Application is set to run on port `9000`.
 
 Register `serve` as an alias task for `connect:livereload` and `watch` 
 
@@ -199,7 +202,7 @@ Enable `grunt-contrib-jshint` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-contrib-jshint');
 ```
 
-#### Exemplary `jshint` task
+#### `jshint` task
 ```
 jshint: {
     default: {
@@ -248,7 +251,7 @@ Enable `grunt-karma` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-karma');
 ```
 
-#### Exemplary `karma` task
+#### `karma` task
 
 ```
 karma: {
@@ -293,7 +296,7 @@ Enable `grunt-protractor-webdriver` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-protractor-webdriver');
 ```
 
-#### Exemplary `connect:test`, `protractor-webdriver` and `protractor` tasks
+#### `connect:test` task
 
 ```
 connect: {
@@ -303,7 +306,12 @@ connect: {
             port: 9001
         }
     }
-},
+}
+
+Because the application runs on port `9000`, it is recommended to set port `9001` for testing.
+
+#### `protractor-webdriver` task
+```
 protractor_webdriver: {
     driver: {
         options: {
@@ -312,7 +320,18 @@ protractor_webdriver: {
             keepAlive: true
         }
     }
-},
+}
+```
+
+To run protractor tests without installing `webdriver-manager` globally you need to
+* update local webdriver-manager from `node_modules/.bin/` e.g. by adding "postainstall" script to your `package.json` file:
+
+```
+"postinstall":"webdriver-manager update --standalone"
+```
+* set the **path**  and **command** properties in protractor_webdriver:driver:options
+
+#### `protractor` task
 protractor: {
     options: {
         configFile: 'test/protractor.conf.js',
