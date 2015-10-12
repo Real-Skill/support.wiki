@@ -155,8 +155,9 @@ watch: {
         files: ['app/**/*.html', 'app/**/*.js']
     }
 }
-
+```
 #### "connect" task
+```
  connect: {
     options: {
         port: 9000,
@@ -307,7 +308,7 @@ connect: {
         }
     }
 }
-
+```
 Because the application runs on port `9000`, it is recommended to set port `9001` for testing.
 
 #### "protractor-webdriver" task
@@ -323,15 +324,18 @@ protractor_webdriver: {
 }
 ```
 
-To run protractor tests without installing `webdriver-manager` globally you need to
-* update local webdriver-manager from `node_modules/.bin/` e.g. by adding "postainstall" script to your `package.json` file:
+To run protractor tests without installing `webdriver-manager` globally you need to:
+* update local webdriver-manager from `node_modules/.bin/` e.g. by adding "postainstall" script to your `package.json` file
 
 ```
 "postinstall":"webdriver-manager update --standalone"
 ```
-* set the **path**  and **command** properties in protractor_webdriver:driver:options
+* set the `path` and `command` properties in protractor_webdriver:driver:options
+
+`keepAlive` flag set to `true` prevents `Error: ECONNREFUSED connect ECONNREFUSED ...` error displaying on Windows  system after running tests
 
 #### "protractor" task
+```
 protractor: {
     options: {
         configFile: 'test/protractor.conf.js',
@@ -362,7 +366,9 @@ protractor: {
 }
 ```
 
-Register `test:e2e` as an alias task for `connect:test`, `protractor_webdriver` and `protractor:chrome` 
+You can run protractor test with `chrome`, `firefox` or `phantomjs` browser.
+
+Register `test:e2e` as an alias task for `connect:test`, `protractor_webdriver` and `protractor:browser_name` 
 
 ```
 grunt.registerTask('test:e2e', ['connect:test', 'protractor_webdriver', 'protractor:chrome']);
