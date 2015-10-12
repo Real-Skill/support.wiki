@@ -1,14 +1,6 @@
 # Bower
 Create your own **bower.json** file that contains all of the front-end dependencies for your project.
 
-## Good practices:
-
-* add the `name` of your application/package and make sure that is meaningful
-* add a `version` number for your application/package 
-* use `private` property with `true` value to set the package remain private
-* use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
-* don't put any information about source of the repository - if you keep your answers there it will be harder to find them
-
 ## bower.json 
 
 ```
@@ -26,6 +18,12 @@ Create your own **bower.json** file that contains all of the front-end dependenc
 }
 ```
 
+* add the `name` of your application/package and make sure that is meaningful
+* add a `version` number for your application/package 
+* use `private` property with `true` value to set the package remain private
+* use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
+* don't put any information about source of the repository - if you keep your answers there it will be harder to find them
+
 Once you have created your `bower.json` file you can install locally all of the dependencies:
 
 ```
@@ -35,14 +33,6 @@ bower install
 # NPM
 
 Create your own **package.json** to manage the dependencies for your project.
-
-## Good practices:
-
-* add the `name` of your application/package and make sure that is meaningful
-* add a `version` number for your application/package 
-* use `private` property with `true` value to set the package remain private
-* use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
-* don't put any information about source of the repository - if you keep answers there it will be harder to find them
 
 ## package.json 
 ```
@@ -77,8 +67,13 @@ Create your own **package.json** to manage the dependencies for your project.
     "test": "grunt verify --force"
   }
 }
-
 ```
+
+* add the `name` of your application/package and make sure that is meaningful
+* add a `version` number for your application/package 
+* use `private` property with `true` value to set the package remain private
+* use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
+* don't put any information about source of the repository - if you keep answers there it will be harder to find them
 
 Once you have created your `package.json` file you can install locally all of the dependencies:
 
@@ -93,9 +88,7 @@ You are required to specify `test` property inside scripts object in your `packa
 npm test
 ```
 
-More information about specific test configuration:
-* [Unit tests]()
-* [E2E tests]()
+More information about specific test configuration: [grunt-verify](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F/#grunt-verify)
 
 # JSHint
 JSHint is a static code analysis tool used in software development for checking if JavaScript source code complies with coding rules. It was designed to be very configurable.
@@ -124,7 +117,7 @@ target/**
 ```
 
 ## Required configuration
-Make sure that the results of validation are put into `target/jshint.xml` file. Example configuration: [grunt jshint](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported---guaranteed-in-RealSkill%3F/#grunt-jshint)  
+Make sure that the results of validation are put into `target/jshint.xml` file. Example configuration: [grunt jshint](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F/#grunt-jshint)  
 
 # GruntJS
 
@@ -228,13 +221,16 @@ jshint: {
 }
 ```
 
+* `jshint:default` to check particular coding guidelines
+* `jshint:verify` to check particular coding guidelines and generate report
+
 To run verify jshint:
 
 ```
 grunt jshint:default
 ```  
 
-To verify jshint and create **.xml report**:
+To verify jshint and create **.xml** report:
 
 ```
 grunt jshint:verify
@@ -283,7 +279,6 @@ To run unit tests in development mode:
 grunt test:dev
 ```  
 
-
 ### grunt test:e2e
 #### Plugins
 
@@ -325,7 +320,7 @@ protractor_webdriver: {
 ```
 
 To run protractor tests without installing `webdriver-manager` globally you need to:
-* update local webdriver-manager from `node_modules/.bin/` e.g. by adding "postainstall" script to your `package.json` file
+* update local webdriver-manager from `node_modules/.bin/` e.g. by adding "postainstall" property to "scripts" in `package.json` file
 
 ```
 "postinstall":"webdriver-manager update --standalone"
@@ -380,7 +375,11 @@ To run e2e tests in development mode:
 grunt test:e2e
 ```  
 
-### grunt verify --force
+### grunt verify 
+
+It is recommended to create task for full verify and test the application.
+
+To add task responsible for run verify jshint, unit and protractor tests register:
 
 ```
  grunt.registerTask('verify', ['jshint:verify', 
@@ -389,6 +388,20 @@ grunt test:e2e
                                'protractor_webdriver', 
                                'protractor:chrome']);
 ```
+
+RealSkill required the `npm test` command to run all tests in project, therefore add to "scripts" in your package.json file:
+
+```
+"test": "grunt verify --force"
+```
+
+`--force` flag prevents 
+
+To run verify jshint, tests and coverage:
+
+```
+npm test
+```  
 
 # Karma
 **karma.conf.js**   
