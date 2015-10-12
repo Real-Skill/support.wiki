@@ -144,7 +144,7 @@ grunt.loadNpmTasks('grunt-contrib-watch');
 grunt.loadNpmTasks('grunt-contrib-connect');
 ```
 
-#### `watch` task
+#### "watch" task
 
 ```
 watch: {
@@ -156,7 +156,7 @@ watch: {
     }
 }
 
-#### `connect` task
+#### "connect" task
  connect: {
     options: {
         port: 9000,
@@ -202,7 +202,7 @@ Enable `grunt-contrib-jshint` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-contrib-jshint');
 ```
 
-#### `jshint` task
+#### "jshint" task
 ```
 jshint: {
     default: {
@@ -251,7 +251,7 @@ Enable `grunt-karma` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-karma');
 ```
 
-#### `karma` task
+#### "karma" task
 
 ```
 karma: {
@@ -296,7 +296,7 @@ Enable `grunt-protractor-webdriver` plugin inside your Gruntfile by adding:
 grunt.loadNpmTasks('grunt-protractor-webdriver');
 ```
 
-#### `connect:test` task
+#### "connect:test" task
 
 ```
 connect: {
@@ -310,7 +310,7 @@ connect: {
 
 Because the application runs on port `9000`, it is recommended to set port `9001` for testing.
 
-#### `protractor-webdriver` task
+#### "protractor-webdriver" task
 ```
 protractor_webdriver: {
     driver: {
@@ -331,7 +331,7 @@ To run protractor tests without installing `webdriver-manager` globally you need
 ```
 * set the **path**  and **command** properties in protractor_webdriver:driver:options
 
-#### `protractor` task
+#### "protractor" task
 protractor: {
     options: {
         configFile: 'test/protractor.conf.js',
