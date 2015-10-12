@@ -516,6 +516,12 @@ junitReporter: {
 
 # Protractor
 
+Karma is a test runner for JavaScript.
+
+## Plugins
+* [jasmine-reporters](https://github.com/larrymyers/jasmine-reporters) - reporter for the jasmine test framework
+* [jasmine-spec-reporter](https://github.com/bcaudan/jasmine-spec-reporter) - real time console spec reporter for jasmine
+
 ## protractor.conf.js
 
 ```
@@ -550,8 +556,19 @@ module.exports.config = {
     }
 };
 ```
-   
-Report: `target/protractor-results.xml`
 
+## Junit report
 
-# Jasmine
+```
+ onPrepare: function ()
+    {
+        var jasmineReporters = require('jasmine-reporters');
+        var SpecReporter = require('jasmine-spec-reporter');
+        jasmine.getEnv().addReporter(new jasmineReporters.JUnitXmlReporter({
+            consolidateAll: true,
+            filePrefix: 'protractor-results',
+            savePath: 'target'
+        }));
+        jasmine.getEnv().addReporter(new SpecReporter());
+    }   
+```
