@@ -6,6 +6,5 @@
      * [GruntJS](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#gruntjs)
      * [Karma](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#karma)
      * [Protractor](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#protractor)
-     * [Jasmine](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#jasmine)
   * [I want to create my own task](https://github.com/Real-Skill/support/wiki/I-want-to-create-my-own-task)
     * [Pure JavaScript](https://github.com/Real-Skill/support/wiki/Pure-JavaScript)
