@@ -379,6 +379,17 @@ grunt test:e2e
 
 It is recommended to create task for full verify and test the application.
 
+Verify code:
+* [jshint:verify](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#jshint-task)
+
+Unit tests:
+* [karma:unit](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#karma-task)
+                           
+Protracotr tests:
+* [connect:test](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#connecttest-task)  
+* [protractor_webdriver](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#protractor-webdriver-task)
+* [protractor:chrome](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#protractor-task)
+
 To add task responsible for run verify jshint, unit and protractor tests register:
 
 ```
@@ -389,13 +400,13 @@ To add task responsible for run verify jshint, unit and protractor tests registe
                                'protractor:chrome']);
 ```
 
-RealSkill required the `npm test` command to run all tests in project, therefore add to "scripts" in your package.json file:
+RealSkill required the `npm test` command to run all tests in project, therefore you are requiread to add "test" property to "scripts" in your package.json file:
 
 ```
 "test": "grunt verify --force"
 ```
 
-`--force` flag prevents 
+Thanks to `--force` flag all subtasks (verify, unit test, protractor test) will be run even if one of them fails.
 
 To run verify jshint, tests and coverage:
 
