@@ -18,8 +18,8 @@ Create your own **bower.json** file that contains all of the front-end dependenc
 }
 ```
 
-* add the `name` of your application/package and make sure that is meaningful
-* add a `version` number for your application/package 
+* add the `name` of your package and make sure that is meaningful
+* add a `version` number for your package 
 * use `private` property with `true` value to set the package remain private
 * use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
 * don't put any information about source of the repository - if you keep your answers there it will be harder to find them
@@ -69,8 +69,8 @@ Create your own **package.json** to manage the dependencies for your project.
 }
 ```
 
-* add the `name` of your application/package and make sure that is meaningful
-* add a `version` number for your application/package 
+* add the `name` of your package and make sure that is meaningful
+* add a `version` number for your package 
 * use `private` property with `true` value to set the package remain private
 * use fixed versions of your dependencies (without `~` and `^`) to prevent unexpected problems in your application when package change
 * don't put any information about source of the repository - if you keep answers there it will be harder to find them
@@ -366,7 +366,9 @@ You can run protractor test with `chrome`, `firefox` or `phantomjs` browser.
 Register `test:e2e` as an alias task for `connect:test`, `protractor_webdriver` and `protractor:browser_name` 
 
 ```
-grunt.registerTask('test:e2e', ['connect:test', 'protractor_webdriver', 'protractor:chrome']);
+grunt.registerTask('test:e2e', ['connect:test', 
+                                'protractor_webdriver', 
+                                'protractor:chrome']);
 ```
 
 To run e2e tests in development mode:
@@ -400,7 +402,7 @@ To add task responsible for run verify jshint, unit and protractor tests registe
                                'protractor:chrome']);
 ```
 
-RealSkill required the `npm test` command to run all tests in project, therefore you are requiread to add "test" property to "scripts" in your package.json file:
+RealSkill required the `npm test` command to run all tests in project, therefore it is necessary to add "test" property to "scripts" in your package.json file:
 
 ```
 "test": "grunt verify --force"
@@ -415,11 +417,141 @@ npm test
 ```  
 
 # Karma
-**karma.conf.js**   
-Report: `target/test-results.xml`
 
-# Jasmine
+Karma is a test runner for JavaScript.
+
+## Plugins
+* [karma-phantomjs-launcher](https://github.com/karma-runner/karma-phantomjs-launcher) - launcher for PhantomJS
+* [karma-jasmine](https://github.com/karma-runner/karma-jasmine) - adapter for the Jasmine testing framework
+* [karma-spec-reporter](https://github.com/mlex/karma-spec-reporter) - test reporter
+* [karma-junit-reporter](https://github.com/karma-runner/karma-junit-reporter) - reporter for the JUnit XML format
+* [karma-coverage](https://github.com/karma-runner/karma-coverage) - generate code coverage  
+
+## karma.conf.js
+```
+module.exports = function (config)
+{
+    'use strict';
+
+    config.set({
+        autoWatch: true,
+        basePath: '../',
+        frameworks: ['jasmine'],
+        files: ['app/**/*.js','test/unit/**/*.spec.js'],
+        exclude: [],
+        reporters: ['spec', 'coverage', 'junit'],
+        preprocessors: {
+            'app/**/*.js': 'coverage'
+        },
+        coverageReporter: {
+            dir: 'target/', 
+            type: 'cobertura', 
+            file: 'coverage.xml'
+        },
+        junitReporter: {
+            outputFile: 'target/test-results.xml'
+        },
+        port: 8080,
+        browsers: ['PhantomJS'],
+        plugins: ['karma-phantomjs-launcher', 
+                  'karma-jasmine', 
+                  'karma-spec-reporter', 
+                  'karma-junit-reporter', 
+                  'karma-coverage'],
+        singleRun: true,
+        colors: true,
+        logLevel: config.LOG_INFO,
+        usePolling: true
+    });
+};
+```
+
+## Recommended configuration 
+
+### Code coverage report
+
+To generate code coverage, you need to configure:
+
+* preprocessor coverage
+
+```
+preprocessors: {
+            'app/**/*.js': 'coverage'
+        }
+```
+
+* reporter coverage
+
+```
+reporters: ['coverage']
+```
+
+* reporter options
+
+```
+coverageReporter: {
+            dir: 'target/', 
+            type: 'cobertura', 
+            file: 'coverage.xml'
+        }
+```
+
+### Junit report
+
+To generate junit report, you need to configure:
+
+* reporter junit
+
+```
+reporters: ['junit']
+```
+
+ * reporter options
+
+```
+junitReporter: {
+  outputFile: 'target/test-results.xml'
+}
+```
 
 # Protractor
-**protractor.conf.js**     
+
+## protractor.conf.js
+
+```
+module.exports.config = {
+    seleniumAddress: 'http://localhost:4444/wd/hub',
+
+    framework: 'jasmine2',
+
+    specs: [
+        'features/*.spec.js'
+    ],
+
+    capabilities: {
+        'browserName': 'chrome'
+    },
+
+    baseUrl: 'http://127.0.0.1:9001',
+
+    allScriptsTimeout: 40000,
+    resultJsonOutputFile: 'target/report.json',
+
+    onPrepare: function ()
+    {
+        var jasmineReporters = require('jasmine-reporters');
+        var SpecReporter = require('jasmine-spec-reporter');
+        jasmine.getEnv().addReporter(new jasmineReporters.JUnitXmlReporter({
+            consolidateAll: true,
+            filePrefix: 'protractor-results',
+            savePath: 'target'
+        }));
+        jasmine.getEnv().addReporter(new SpecReporter());
+    }
+};
+```
+   
 Report: `target/protractor-results.xml`
+
+
+# Jasmine
