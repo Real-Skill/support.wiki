@@ -2,3 +2,4 @@ Welcome to the RealSkill support wiki!
 
 * [What kind of tools are supported in RealSkill?](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F)
 * [I want to create my own task](https://github.com/Real-Skill/support/wiki/I-want-to-create-my-own-task)
+* [Testing trial answers](https://github.com/Real-Skill/support/wiki/Testing-exercise-answers)
