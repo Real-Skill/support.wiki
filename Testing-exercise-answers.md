@@ -14,19 +14,14 @@ to make the best use of the functions that they provide.
 # How it works
 Here is an example of how we run tests on your exercise:
 
-1. User create trial.
----
-2. User should be able to clone(using git version control system), implement and run tests locally
+#### 1. User create trial.
+#### 2. User should be able to clone(using git version control system), implement and run tests locally
 by running npm test command.
----
-3. When user is done with his answer, he pushes specific branch with answer to our remote.
----
-4. When new branch is pushed our server check if this is first answer(we only allow for one answer
+#### 3. When user is done with his answer, he pushes specific branch with answer to our remote.
+#### 4. When new branch is pushed our server check if this is first answer(we only allow for one answer
 per branch), if yes it is queued in our JenkinsCI - otherwise it is rejected.
----
-5. The status of trial branch is updated to `ANSWERED`
----
-6. When JenkinsCI is done with all requests that were issued before the user has pushed his answer,
+#### 5. The status of trial branch is updated to `ANSWERED`
+#### 6. When JenkinsCI is done with all requests that were issued before the user has pushed his answer,
 we run a build against this specific branch:
 
         To provide your application with all necessary dependencies:
@@ -40,8 +35,7 @@ we run a build against this specific branch:
     binaries(you can, however use binaries from npm repository).
     
     We encourage you to use Grunt for running your tests, however you are free to do as you like.
----
-7. Having the results from the tests we provide user with reports for unit, e2e tests as well as
+#### 7. Having the results from the tests we provide user with reports for unit, e2e tests as well as
 tests coverage and jshint report. The branch status is updated according to data provided below:
 
     The reports need to be provided by running `npm test` command. They are supposed to be in
@@ -57,8 +51,7 @@ tests coverage and jshint report. The branch status is updated according to data
         
     Having all the reports parsed, our server provide you with specific data for the pushed branch,
     all of that is integrated into RealSkill in trial details view.
----
-8. Trial owner along with test owner can view the answer.
+#### 8. Trial owner along with test owner can view the answer.
 
 
 You can find some example configurations there:
