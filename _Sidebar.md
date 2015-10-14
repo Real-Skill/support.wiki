@@ -1,5 +1,8 @@
 * [Home](https://github.com/Real-Skill/support/wiki)
   * [Testing trial answers](https://github.com/Real-Skill/support/wiki/Testing-exercise-answers)
+    * [Our environment](https://github.com/Real-Skill/support/wiki/Pure-JavaScript)
+    * [Real browser support](https://github.com/Real-Skill/support/wiki/AngularJS)
+(https://github.com/Real-Skill/support/wiki/Testing-exercise-answers#how-it-works)
   * [What kind of tools are supported in RealSkill?](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F)
      * [Bower](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#bower)
      * [NPM](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#npm)
