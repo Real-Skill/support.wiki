@@ -9,3 +9,4 @@
      * [Protractor](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#protractor)
   * [I want to create my own task](https://github.com/Real-Skill/support/wiki/I-want-to-create-my-own-task)
     * [Pure JavaScript](https://github.com/Real-Skill/support/wiki/Pure-JavaScript)
+    * [AngularJS](https://github.com/Real-Skill/support/wiki/AngularJS)
