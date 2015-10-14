@@ -3,7 +3,7 @@ We provide you with complete runtime environment inside our JenkinsCI docker ima
 You can use any of the technologies listed below:
 
 - MongoDB
-- NodeJS
+- NPM & NodeJS
 - Java Development Kit
 - Webdriver
 
