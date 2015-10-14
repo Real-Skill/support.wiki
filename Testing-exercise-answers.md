@@ -41,8 +41,9 @@ if that is true it is queued in our JenkinsCI - otherwise it is rejected.
     
     We encourage you to use Grunt for running your tests, however you are free to do as you like.
 
-##### 7. Having the results from the tests we provide user with reports for unit, e2e tests as well as
-tests coverage and jshint report. The branch status is updated according to data provided below:
+##### 7. Having the results from the tests we provide user with reports for unit, e2e tests as well as tests coverage and jshint report. 
+
+The branch status is updated according to data provided below:
 
     The reports need to be provided by running `npm test` command. They are supposed to be in
     JunitXML format(for unit and webdriver e2e tests) and Cobertura Coverage Xml for coverage.
