@@ -516,7 +516,7 @@ junitReporter: {
 
 # Protractor
 
-Karma is a test runner for JavaScript.
+Protractor is an end-to-end test framework for AngularJS applications.
 
 ## Plugins
 * [jasmine-reporters](https://github.com/larrymyers/jasmine-reporters) - reporter for the jasmine test framework
