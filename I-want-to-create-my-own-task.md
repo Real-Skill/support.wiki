@@ -3,8 +3,7 @@
 We preapare some tips that should help you create good task. Just pick the main technology you want to use in your task:
 
 - [Pure JavaScript](https://github.com/Real-Skill/support/wiki/Pure-JavaScript/)
-- AngularJS
-- NodeJS
+- [AngularJS](https://github.com/Real-Skill/support/wiki/AngularJS)
 
 # How to write a good task
 
