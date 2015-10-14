@@ -1,4 +1,5 @@
 * [Home](https://github.com/Real-Skill/support/wiki)
+  * [Testing trial answers](https://github.com/Real-Skill/support/wiki/Testing-exercise-answers)
   * [What kind of tools are supported in RealSkill?](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F)
      * [Bower](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#bower)
      * [NPM](https://github.com/Real-Skill/support/wiki/What-kind-of-tools-are-supported-in-RealSkill%3F#npm)
