@@ -63,9 +63,4 @@ The branch status is updated according to data provided below:
 
 
 You can find some example configurations there:
-- [Unit, E2E and Coverage](https://www.google.com "Unit, E2E and Coverage")
-- [Unit, E2E](https://www.google.com "Unit, E2E")
-- [E2E](https://www.google.com "E2E")
-- [Unit](https://www.google.com "Unit")
-- [E2E, Coverage](https://www.google.com "E2E, Coverage")
-- [Unit, Coverage](https://www.google.com "Unit, Coverage")
+[Scaffolding for RealSkill](https://github.com/Real-Skill/scaffolding)
