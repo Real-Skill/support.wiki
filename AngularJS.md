@@ -5,7 +5,7 @@ You can use ready [angularjs](https://github.com/Real-Skill/scaffolding/tree/ang
 Example task structure:
 
 ```
-pure-javascript
+angularjs
 |-- app
 |  |-- app.js
 |-- test
@@ -31,9 +31,16 @@ pure-javascript
 The main directory of the whole project. Here put the files constituting the task.
 
 ### test
-------
+You can add unit and e2e tests to your project.
 
-###.gitattributes
+Recommended configuration: 
+* unit test [karma.conf.js](https://github.com/Real-Skill/support/wiki/AngularJS/#karmaconfjs)
+* e2e tests [protractor.conf.js](https://github.com/Real-Skill/support/wiki/AngularJS/#protractorconfjs)
+
+### .bowerrc
+Bower can be configured using JSON in a .bowerrc file
+
+### .gitattributes
 With  **text** set to **"auto"**. The path is marked for automatic end-of-line normalization.
 
 ### .gitignore
@@ -44,6 +51,9 @@ Thanks to .jshintignore JSHint can be configured to ignore files based on their 
 
 ###.jshintrc
 Is used to specifying linting options.
+
+### bower.json
+Recommended configuration: [bower.json](https://github.com/Real-Skill/support/wiki/Pure-JavaScript/#bowerjson-1)
 
 ### Gruntfile.js
 Recommended configuration: [Gruntfile.js](https://github.com/Real-Skill/support/wiki/Pure-JavaScript/#gruntfilejs-1)
@@ -57,6 +67,11 @@ To start developing unit tests
 ```
 grunt test:dev
 ```
+
+To run e2e tests in development mode
+```
+grunt test:e2e
+```
 ### package.json
 Recommended configuration: [package.json](https://github.com/Real-Skill/support/wiki/Pure-JavaScript/#packagejson-1)
 
@@ -66,44 +81,9 @@ npm test
 ```
 
 ### README.md
-Here, give instructions necessary to do the task.
+Here give instructions necessary to do the task.
 
 ## Recommended configuration
-
-### package.json
-```
-{
-  "name": "angularjs-scaffolding",
-  "version": "0.0.0",
-  "private": true,
-  "dependencies": {},
-  "devDependencies": {
-    "grunt": "0.4.5",
-    "grunt-cli": "0.1.13",
-    "grunt-contrib-connect": "0.7.1",
-    "grunt-contrib-jshint": "0.11.3",
-    "grunt-contrib-watch": "0.6.1",
-    "grunt-karma": "0.10.1",
-    "grunt-protractor-runner": "1.1.4",
-    "grunt-protractor-webdriver": "0.1.9",
-    "protractor": "2.1.0",
-    "jasmine": "2.3.2",
-    "jasmine-reporters": "2.0.7",
-    "jasmine-spec-reporter": "2.4.0",
-    "karma": "0.12.16",
-    "karma-coverage": "0.3.1",
-    "karma-jasmine": "0.1.5",
-    "karma-junit-reporter": "0.2.2",
-    "karma-phantomjs-launcher": "0.1.4",
-    "karma-spec-reporter": "0.0.13",
-    "load-grunt-tasks": "0.4.0"
-  },
-  "scripts": {
-    "postinstall": "webdriver-manager update --standalone",
-    "test": "grunt verify --force"
-  }
-}
-```
 
 ### karma.conf.js
 ```
@@ -177,6 +157,23 @@ module.exports = function (config)
         }
     };
 })();
+```
+
+### bower.json
+
+```
+{
+  "name": "angularjs-scaffolding",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "angular": "1.3.15",
+    "bootstrap": "3.1.1"
+  },
+  "devDependencies": {
+    "angular-mocks": "1.3.15"
+  }
+}
 ```
 
 ### Gruntfile.js
@@ -323,4 +320,39 @@ module.exports = function (grunt)
     grunt.registerTask('default', ['serve']);
 };
 })();
+```
+
+### package.json
+```
+{
+  "name": "angularjs-scaffolding",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {},
+  "devDependencies": {
+    "grunt": "0.4.5",
+    "grunt-cli": "0.1.13",
+    "grunt-contrib-connect": "0.7.1",
+    "grunt-contrib-jshint": "0.11.3",
+    "grunt-contrib-watch": "0.6.1",
+    "grunt-karma": "0.10.1",
+    "grunt-protractor-runner": "1.1.4",
+    "grunt-protractor-webdriver": "0.1.9",
+    "protractor": "2.1.0",
+    "jasmine": "2.3.2",
+    "jasmine-reporters": "2.0.7",
+    "jasmine-spec-reporter": "2.4.0",
+    "karma": "0.12.16",
+    "karma-coverage": "0.3.1",
+    "karma-jasmine": "0.1.5",
+    "karma-junit-reporter": "0.2.2",
+    "karma-phantomjs-launcher": "0.1.4",
+    "karma-spec-reporter": "0.0.13",
+    "load-grunt-tasks": "0.4.0"
+  },
+  "scripts": {
+    "postinstall": "webdriver-manager update --standalone",
+    "test": "grunt verify --force"
+  }
+}
 ```
