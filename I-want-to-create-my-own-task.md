@@ -30,6 +30,21 @@ q:"0.1.0"
 
 ## Make sure package names in bower.json  and package.json  are meaningful
 
+## Keep it multiplatform
+Our platform is designed to met requirements of every kind of platforms and tools that are available on the market. We recommend not to use platform specific features that would prevent people to use your tasks on another platforms unless that is certainly what you need. However, keep in mind that you are required to keep compatibility with Linux platforms as our Jenkins container is running in that environment.
+
+ex.
+```
+./node_modules/mocha/bin/mocha test.js
+```
+The above example is incorrect because unfortunately Windows platforms are having problems with interpretation of unix alike path, instead they use their own system:
+```
+\node_modules\mocha\bin\mocha test.js
+```
+
+To prevent that issues you are provided with multiple tools like Grunt runner to allow you to keep your tasks multiplatform.
+
+
 ## Do not use dots, exclamation or question marks in task title
 
 ## Should tasks have Documentation or Before you start sections? 
