@@ -30,6 +30,9 @@ q:"0.1.0"
 
 ## Make sure package names in bower.json  and package.json  are meaningful
 
+## Protect important files
+Imagine yourself having important files that are not allowed to be changed by third party. Unfortunately git by default doesn't provide you with any countermeasures to lock part of the files in the repository to not to be overwriten by user. We at Realskill decided to introduce realskill.json, a simple JSON pattern file to fill that gap. With realskill.json you can easily lock files in your repository and not to worry that someone may bypass your test data. For more informations visit ["Locking files in repository"](https://github.com/Real-Skill/support/wiki/Locking-files-in-repository).
+
 ## Keep it multiplatform
 Our platform is designed to met requirements of every kind of platforms and tools that are available on the market. We recommend not to use platform specific features that would prevent people to use your tasks on another platforms unless that is certainly what you need. However, keep in mind that you are required to keep compatibility with Linux platforms as our Jenkins container is running in that environment.
 
