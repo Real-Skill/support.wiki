@@ -4,7 +4,7 @@ You can use ready [pgsql](https://github.com/Real-Skill/scaffolding/tree/pgsql) 
 
 Example task structure:
 ```
-pure-javascript
+pgsql
 |-- solution
 |  |-- schema.js
 |-- test
@@ -24,3 +24,4 @@ pure-javascript
 |-- README.md
 |-- realskill.json
 ```
+
