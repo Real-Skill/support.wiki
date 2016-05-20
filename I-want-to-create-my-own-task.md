@@ -4,6 +4,7 @@ We preapare some tips that should help you create good task. Just pick the main 
 
 - [Pure JavaScript](https://github.com/Real-Skill/support/wiki/Pure-JavaScript/)
 - [AngularJS](https://github.com/Real-Skill/support/wiki/AngularJS)
+- [PostgreSQL](https://github.com/Real-Skill/support/wiki/PostgreSQL)
 
 # How to write a good task
 
