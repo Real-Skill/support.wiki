@@ -1,6 +1,10 @@
 # How to start?
 ## Scaffolding
-You can use ready [angularjs](https://github.com/Real-Skill/scaffolding/tree/angularjs) scaffolding and not worry about task configurations. It's already done!
+You can use ready **Angular JS** scaffolding and not worry about task configurations. It's already done!
+
+* [Angular JS with unit & e2e tests configuration](https://github.com/Real-Skill/scaffolding/tree/angularjs)
+* [Angular JS with unit tests configuration](https://github.com/Real-Skill/scaffolding/tree/angularjs-unit)
+* [Angular JS with e2e tests configuration](https://github.com/Real-Skill/scaffolding/tree/angularjs-e2e)
 
 Example task structure:
 
